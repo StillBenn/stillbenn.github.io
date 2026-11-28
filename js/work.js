@@ -92,6 +92,14 @@
     });
   });
   if (chips.length) filter(location.hash.slice(1) || "all"); else sides();
+  /* a kind of project asked for from this very page (the footer's services, /work/#film…): the page does not
+     reload, the address changes — filter, then the soft way up to the list (scroll.js, as the header's mark) */
+  if (chips.length) addEventListener("hashchange", function () {
+    filter(location.hash.slice(1) || "all");
+    var up = document.createElement("a");
+    up.href = "#top"; up.hidden = true;
+    document.body.appendChild(up); up.click(); up.remove();
+  });
 
   /* ---- the clips ---- */
   function load(v) {

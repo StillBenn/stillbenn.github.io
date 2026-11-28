@@ -31,7 +31,7 @@
 <link rel="preload" href="./fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/ibm-plex-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./film/film.json?v=3" as="fetch" crossorigin>
-<link rel="stylesheet" href="./css/home.css?v=32">
+<link rel="stylesheet" href="./css/home.css?v=33">
 <script>try{var k=sessionStorage.getItem("lr-fx");if(k){sessionStorage.removeItem("lr-fx");k=JSON.parse(k);if(Date.now()-k.t<5000&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add(k.m?"lx-morph":"lx-in")}}catch(e){}</script>
 <script type="application/ld+json">
 {
@@ -605,7 +605,7 @@
             <a class="btn btn--solid" data-send="mail" href="mailto:studio@larisel.com">Send by e-mail</a>
           </div>
           <p class="brief__hint">Choose what you need first — the rest can follow.</p>
-          <p class="brief__promise">We reply within one business day — with a price.</p>
+          <p class="brief__promise">Our reply includes a price.</p>
         </div>
       </div>
     </div>
@@ -615,32 +615,45 @@
 
 <footer class="foot" id="contact">
   <div class="foot__inner">
-    <div class="foot__call">
-      <div class="foot__ask">
-        <p class="label">Contact</p>
-        <h2 class="foot__title">Tell us about your project.</h2>
+    <div class="foot__cols">
+      <div class="foot__about">
+        <a class="foot__brand" href="#top" aria-label="Larisel — home"><img class="foot__mark" src="/img/larisel-l.svg" alt="" width="38" height="35"><span class="foot__name">LARISEL</span></a>
+        <p class="foot__desc">A digital studio for brands: websites with scroll films, 3D product experiences and corporate sites.</p>
       </div>
-      <div class="foot__reach">
-        <a class="foot__mail" href="mailto:studio@larisel.com">studio@larisel.com<svg class="foot__arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
-        <p class="foot__lead"><span>For new projects and collaborations.</span> <span>We reply within one business day.</span></p>
-      </div>
-    </div>
-    <div class="foot__base">
-      <nav class="foot__nav" aria-label="Footer">
-        <a href="/about/">About</a>
-        <a href="/work/">Projects</a>
-        <a href="#start">Contact</a>
+      <nav class="foot__col" aria-label="Footer">
+        <p class="foot__h">Pages</p>
+        <ul class="foot__list">
+          <li><a href="/about/">About</a></li>
+          <li><a href="/work/">Projects</a></li>
+          <li><a href="#start">Contact</a></li>
+        </ul>
       </nav>
-      <div class="lang foot__lang" role="group" aria-label="Language">
-        <button class="lang__btn" type="button" data-lang="en" aria-pressed="true">EN</button>
-        <button class="lang__btn" type="button" data-lang="tr" aria-pressed="false">TR</button>
-        <button class="lang__btn" type="button" data-lang="ru" aria-pressed="false">RU</button>
+      <div class="foot__col">
+        <p class="foot__h">Services</p>
+        <ul class="foot__list">
+          <li><a href="/work/#film">Scroll-film websites</a></li>
+          <li><a href="/work/#configurator">3D product configurators</a></li>
+          <li><a href="/work/#corporate">Corporate websites</a></li>
+          <li><a href="/work/#bot">Telegram bots</a></li>
+        </ul>
+      </div>
+      <div class="foot__col foot__col--contact">
+        <p class="foot__h">Contact</p>
+        <a class="foot__mail" href="mailto:studio@larisel.com">studio@larisel.com</a>
+        <p class="foot__note">We reply within one business day.</p>
+        <a class="foot__cta" href="#start">Tell us about your project</a>
       </div>
     </div>
-    <p class="foot__word" aria-hidden="true">Larisel</p>
-    <div class="foot__legal">
-      <p>© 2026 Larisel. All rights reserved.</p>
-      <button class="foot__up" type="button"><span>Back to top</span><i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 15V5.5M5.75 9.75 10 5.5l4.25 4.25"/></svg></i></button>
+    <div class="foot__bar">
+      <p class="foot__copy">© 2026 Larisel. All rights reserved.</p>
+      <div class="foot__tools">
+        <div class="lang foot__lang" role="group" aria-label="Language">
+          <button class="lang__btn" type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button class="lang__btn" type="button" data-lang="tr" aria-pressed="false">TR</button>
+          <button class="lang__btn" type="button" data-lang="ru" aria-pressed="false">RU</button>
+        </div>
+        <button class="foot__up" type="button"><span>Back to top</span><i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 15V5.5M5.75 9.75 10 5.5l4.25 4.25"/></svg></i></button>
+      </div>
     </div>
   </div>
 </footer>
@@ -679,7 +692,7 @@
 })();
 </script>
 <script src="/work/i18n-work.js?v=12"></script>
-<script src="./js/i18n.js?v=24"></script>
+<script src="./js/i18n.js?v=25"></script>
 <script src="./js/home.js?v=12" defer></script>
 <script src="./js/pagefx.js?v=1" defer></script>
 <script src="./js/scroll.js?v=10" defer></script>
