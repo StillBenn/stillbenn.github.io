@@ -2,10 +2,11 @@
    "Contact us" — a brief in a few taps
    --------------------------------------------------------------------------
    Five plain questions and an optional note; the page writes the brief as a
-   card the visitor can read (the dark sheet) and as a message it hands to
-   WhatsApp, Telegram (copied, then the chat opens) or e-mail (js/mail.js
-   offers Gmail, Outlook, the mail app or the address). No prices are shown:
-   the studio answers with one within a day.
+   card the visitor can read (the dark sheet) and as an e-mail, already
+   written (js/mail.js offers Gmail, Outlook, the mail app or the address).
+   E-mail is the studio's one channel (28.11: a corporate front door, no
+   messengers). No prices are shown: the studio answers with one within a
+   business day.
 
    "Something else" for the kind of business opens a field of its own: the
    visitor whose business is not on the list is exactly the one who needs to
@@ -87,19 +88,10 @@
     var ready = !!(picks.what && picks.what.length);
     root.classList.toggle("is-ready", ready);
     sheet();
-    var wa = root.querySelector("[data-send=wa]"), mail = root.querySelector("[data-send=mail]");
-    if (wa) wa.href = "https://wa.me/79031689536?text=" + encodeURIComponent(m);
+    var mail = root.querySelector("[data-send=mail]");
     if (mail) mail.href = "mailto:studio@larisel.com?subject=" + encodeURIComponent(t("A new project")) + "&body=" + encodeURIComponent(m);
   }
   [note, otherText].forEach(function (el) { if (el) el.addEventListener("input", write); });
-  var tg = root.querySelector("[data-send=tg]");
-  if (tg) tg.addEventListener("click", function () {
-    /* Telegram cannot pre-fill a message: copy it, say so, then open the chat */
-    var m = message();
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(m).catch(function () {});
-    var hint = root.querySelector(".brief__copied");
-    if (hint) { hint.hidden = false; setTimeout(function () { hint.hidden = true; }, 4000); }
-  });
   if (window.LR) window.LR.on(write);
   write();
 })();

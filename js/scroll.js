@@ -401,7 +401,8 @@
   /* ---- The way back up (home.css .totop) ----
      Shown once the page is more than a screen and a bit behind, and never beside the
      opening's "Skip the film" (they share the corner). Its ring is the page behind you; it
-     takes the tone of what is behind it, and over the footer it rises above the base line.
+     takes the tone of what is behind it, and it steps aside the moment the footer's own "Back to top"
+     (.foot__up, the same way up) comes on screen: never two at once, never a stretch with neither.
      The way up is soft: past a film it fades slowly through the night and opens at the top
      (gliding back through the films would play every one of them in reverse at speed); a
      page without films glides there on a slow ease-in-out, which a wheel, a finger or a
@@ -409,7 +410,7 @@
   var up = document.querySelector(".totop");
   if (up) (function () {
     var skips = document.querySelectorAll(".film__skip");
-    var base = document.querySelector(".foot__base");
+    var own = document.querySelector(".foot__up");             /* the footer's own way up */
     var queued = false, toneAt = 0, trail = 0, again = 0, glide = 0;
 
     /* where the skip is heading, not where its fade is now: a jump back into the opening caught it at
@@ -436,15 +437,9 @@
       queued = false;
       var vh = window.innerHeight, max = Math.max(1, root.scrollHeight - vh), y = window.scrollY;
       up.style.setProperty("--top-p", Math.min(1, y / max).toFixed(4));
-      var on = y > vh * 1.2 && !skipShown() && !root.classList.contains("has-modal");
+      var docked = !!own && own.getBoundingClientRect().top < vh;   /* the moment it shows, the disc goes */
+      var on = y > vh * 1.2 && !skipShown() && !root.classList.contains("has-modal") && !docked;
       up.classList.toggle("is-on", on);
-      /* over the footer: stay above its base line (the studio's name and "3D & web studio") */
-      var lift = 0;
-      if (base) {
-        var b = base.getBoundingClientRect(), bottom = parseFloat(getComputedStyle(up).bottom) || 0;
-        lift = Math.max(0, vh - bottom - (b.top - 14));
-      }
-      up.style.setProperty("--top-lift", lift.toFixed(1) + "px");
       var now = performance.now();
       clearTimeout(trail);
       if (on && now - toneAt > 150) { toneAt = now; tone(); }
@@ -492,6 +487,7 @@
       }
     };
     up.addEventListener("click", function (e) { goUp(e.detail === 0); });
+    [].forEach.call(document.querySelectorAll(".foot__up"), function (b) { b.addEventListener("click", function (e) { goUp(e.detail === 0); }); });
 
     window.addEventListener("scroll", queue, { passive: true });
     window.addEventListener("resize", queue);
