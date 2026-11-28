@@ -544,10 +544,6 @@ html.has-scrolled .film__hint { opacity: 0; }
   margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--c-line-night); }
 .foot__copy { margin: 0; font: 400 0.8rem/1.5 var(--f-body); color: rgba(243, 237, 225, 0.56); }
 .foot__tools { display: flex; align-items: center; gap: var(--s-5); }
-.foot__lang { border-color: var(--c-line-night); }
-.foot__lang .lang__btn { min-width: 2.3rem; color: rgba(243, 237, 225, 0.6); }
-.foot__lang .lang__btn:hover { color: var(--c-ivory); }
-.foot__lang .lang__btn[aria-pressed="true"] { background: var(--c-ivory); color: var(--c-night); }   /* the same clear mark as the header's */
 .foot__up { flex: none; display: inline-flex; align-items: center; gap: 0.7rem; margin: 0; padding: 0; border: 0; background: none; cursor: pointer;
   font: 430 0.84rem/1 var(--f-body); color: rgba(243, 237, 225, 0.7); transition: color var(--d-fast) var(--e-out); }
 .foot__up i { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--c-line-night);
@@ -558,7 +554,7 @@ html.has-scrolled .film__hint { opacity: 0; }
 .foot__up:hover svg { transform: translateY(-2px); }
 /* the keyboard's place: a quiet ivory ring, round where the control is round (a mouse click never shows it) */
 .foot a:focus-visible, .foot__up:focus-visible { outline: 1px solid rgba(243, 237, 225, 0.7); outline-offset: 4px; border-radius: 4px; }
-.foot .lang__btn:focus-visible, .foot__cta:focus-visible { outline: 1px solid rgba(243, 237, 225, 0.7); outline-offset: 2px; border-radius: 999px; }
+.foot__cta:focus-visible { outline: 1px solid rgba(243, 237, 225, 0.7); outline-offset: 2px; border-radius: 999px; }
 .foot__up:focus-visible { border-radius: 999px; }
 
 .foot__list a { text-wrap: balance; }
@@ -574,7 +570,6 @@ html.has-scrolled .film__hint { opacity: 0; }
   .foot__list a { padding: 0.55rem 0; }                 /* 44px to a finger */
   .foot__list a::after { bottom: 0.4rem; }
   .foot__bar { margin-top: var(--s-7); }
-  .foot__tools { width: 100%; justify-content: space-between; }
 }
 
 :lang(ru) .film__title, :lang(ru) .stop__title, :lang(ru) .next__title, :lang(ru) .quote p, :lang(ru) .allwork__link, :lang(ru) .start__title, :lang(ru) .does li::before { font-weight: 240; }
