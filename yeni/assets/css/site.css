@@ -102,7 +102,7 @@ main, .ft--solo { position: relative; z-index: 1; }
 .eyebrow, .tag { font: 400 12px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--t3); }
 .page-h { font: 200 clamp(48px, 8.6vw, 150px)/.92 var(--sans); letter-spacing: -.055em; color: var(--t1); }
 .page-h em { color: var(--t2); }
-[data-ink] .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+[data-ink] .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .16em 0 .1em; margin: -.16em 0 -.1em; }   /* room above for Ö, Й, É */
 [data-ink] .w > span { display: inline-block; transform: translateY(110%) rotate(4deg); transform-origin: 0 100%; filter: blur(6px); opacity: 0;
   transition: transform 1.4s var(--ease), filter 1.2s var(--ease), opacity 1s; transition-delay: calc(var(--i) * 38ms); }
 [data-ink].is-in .w > span { transform: none; filter: none; opacity: 1; }
