@@ -14,9 +14,9 @@
       [...n.childNodes].forEach(c => {
         if (c.nodeType === 3) {
           const frag = d.createDocumentFragment();
-          c.textContent.split(/(\s+)/).forEach(w => {
+          c.textContent.split(/([ \t\n\r]+)/).forEach(w => {
             if (!w) return;
-            if (/^\s+$/.test(w)) { frag.append(w); return; }
+            if (/^[ \t\n\r]+$/.test(w)) { frag.append(w); return; }
             const s = d.createElement("span"); s.className = "w"; const i = d.createElement("span"); i.textContent = w; s.append(i); frag.append(s);
           });
           c.replaceWith(frag);
@@ -127,19 +127,21 @@
     };
     btns.forEach(b => b.addEventListener("click", () => { apply(b.dataset.filter); history.replaceState(null, "", b.dataset.filter === "all" ? location.pathname : "#" + b.dataset.filter); }));
     const h = location.hash.slice(1); if (h && btns.some(b => b.dataset.filter === h)) apply(h);
-    const peek = $("[data-peek]"), pv = peek && $("video", peek);
-    if (peek && fine) {
-      let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
-      const loop = () => { x += (tx - x) * .14; y += (ty - y) * .14; peek.style.transform = `translate3d(${x}px,${y}px,0)`; raf = requestAnimationFrame(loop); };
-      $$(".wl__row", wl).forEach(r => {
-        r.addEventListener("pointerenter", () => {
-          if (pv.dataset.cur !== r.dataset.preview) { pv.dataset.cur = r.dataset.preview; pv.poster = r.dataset.poster; pv.src = r.dataset.preview; pv.play().catch(() => {}); }
-          peek.classList.add("is-on"); if (!raf) loop();
-        });
-        r.addEventListener("pointerleave", () => peek.classList.remove("is-on"));
-      });
-      addEventListener("pointermove", e => { tx = e.clientX + 28; ty = e.clientY - 120; }, { passive: true });
-    }
+    // one project is always open: its film plays on the stage beside the list
+    const stage = $("[data-peek]"), sv = stage && $("video", stage);
+    const show = r => {
+      if (!r) return;
+      $$(".wl__row", wl).forEach(x => x.classList.toggle("is-on", x === r));
+      if (sv && sv.dataset.cur !== r.dataset.preview) {
+        stage.classList.add("is-swap");
+        setTimeout(() => { stage.style.setProperty("--z", r.style.getPropertyValue("--z") || "1.02"); stage.style.setProperty("--o", r.style.getPropertyValue("--o") || "50% 0"); stage.style.setProperty("--f", r.style.getPropertyValue("--f") || "none"); sv.dataset.cur = r.dataset.preview; sv.poster = r.dataset.poster; sv.src = r.dataset.preview; sv.play().catch(() => {}); stage.classList.remove("is-swap"); }, 220);
+      }
+    };
+    const first = () => show($$(".wl__item:not(.is-out) .wl__row", wl)[0]);
+    $$(".wl__row", wl).forEach(r => { r.addEventListener("pointerenter", () => show(r)); r.addEventListener("focus", () => show(r)); });
+    btns.forEach(b => b.addEventListener("click", first));
+    if (stage && getComputedStyle(stage).display !== "none") first();
+    else $$(".wl__row", wl)[0]?.classList.add("is-on");
   }
 
   // ---------------------------------------------------------------- case page: the screen grows to the edges as you scroll
@@ -153,32 +155,68 @@
     addEventListener("scroll", g, { passive: true }); g();
   }
 
-  // ---------------------------------------------------------------- brief form -> mail
+  // ---------------------------------------------------------------- brief: one sentence with blanks -> mail
   const br = $("[data-brief]");
   if (br) {
-    // the stone behind the form closes as the brief fills in: tell it how complete the brief is
-    const fill = (sent) => {
-      const parts = [$$('.chips [aria-pressed="true"]', br).length > 0, ...$$("input, textarea", br).map(x => x.value.trim().length > 1)];
+    const blanks = $$(".say__in", br), pick = $("[data-pick]", br), list = $("[data-list]", br);
+    const opts = $$("[role=option]", list);
+    let need = "";
+    // the stone behind the sentence closes as the blanks fill: tell it how complete the brief is
+    const fill = sent => {
+      const parts = [need !== "", ...blanks.map(x => x.textContent.trim().length > 1)];
       dispatchEvent(new CustomEvent("larisel:brief", { detail: { p: parts.filter(Boolean).length / parts.length, sent: !!sent } }));
     };
-    $$(".chips button", br).forEach(b => b.addEventListener("click", () => { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); fill(); }));
-    br.addEventListener("input", () => fill());
+    blanks.forEach((b, i) => {
+      b.addEventListener("input", () => { if (!b.textContent.trim()) b.textContent = ""; fill(); });
+      // plain text only, and Enter moves on rather than breaking the line
+      b.addEventListener("paste", e => { e.preventDefault(); d.execCommand("insertText", false, (e.clipboardData.getData("text/plain") || "").replace(/\s+/g, " ")); });
+      b.addEventListener("keydown", e => {
+        if (e.key !== "Enter") return;
+        e.preventDefault();
+        const order = [...$$(".say__in, [data-pick]", br)], k = order.indexOf(b);
+        (order[k + 1] || $("[type=submit]", br)).focus();
+      });
+    });
+    const label = $("span", pick);
+    pick.classList.add("is-empty");
+    const open = on => {
+      pick.setAttribute("aria-expanded", on); list.hidden = !on; br.classList.toggle("is-picking", on);
+      if (on) (opts.find(o => o.getAttribute("aria-selected") === "true") || opts[0]).focus();
+    };
+    pick.addEventListener("click", () => open(list.hidden));
+    opts.forEach((o, i) => {
+      o.addEventListener("click", () => {
+        need = o.dataset.v; label.textContent = need; pick.classList.remove("is-empty");
+        opts.forEach(x => x.setAttribute("aria-selected", x === o));
+        open(false); pick.focus(); fill();
+      });
+      o.addEventListener("keydown", e => {
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); opts[(i + (e.key === "ArrowDown" ? 1 : opts.length - 1)) % opts.length].focus(); }
+        if (e.key === "Escape") { open(false); pick.focus(); }
+      });
+    });
+    d.addEventListener("pointerdown", e => { if (!list.hidden && !e.target.closest(".say__need")) open(false); });
     const doneEl = $("[data-brief-done]", br);
-    // fallback when no mail app opens: the brief goes to the clipboard
+    // the e-mail is the sentence itself, as the visitor wrote it
+    const sentence = () => {
+      const c = $("[data-say]", br).cloneNode(true);
+      $$(".say__list", c).forEach(x => x.remove()); $$(".say__pick i", c).forEach(x => x.remove());
+      $$(".say__in", c).forEach(x => { if (!x.textContent.trim()) x.textContent = "…"; });
+      if (!need) $$(".say__pick span", c).forEach(x => x.textContent = "…");
+      return c.textContent.replace(/\s+/g, " ").trim();
+    };
     $("[data-brief-copy]", br)?.addEventListener("click", e => {
-      const b = e.currentTarget, label = b.textContent;
-      navigator.clipboard?.writeText(`${br.dataset.subject}\n\n${br.dataset.body || ""}`).then(() => { b.textContent = b.dataset.done; setTimeout(() => b.textContent = label, 1800); });
+      const b = e.currentTarget, l = b.textContent;
+      navigator.clipboard?.writeText(`${br.dataset.subject}\n\n${br.dataset.body || ""}`).then(() => { b.textContent = b.dataset.done; setTimeout(() => b.textContent = l, 1800); });
     });
     $("[data-brief-again]", br)?.addEventListener("click", () => { br.classList.remove("is-done"); doneEl.hidden = true; fill(); });
     br.addEventListener("submit", e => {
-      fill(true);
-      // the brief becomes the confirmation; the stone behind it closes and its letter lights
-      br.classList.add("is-done"); doneEl.hidden = false;
       e.preventDefault();
-      const f = new FormData(br);
-      const need = $$('.chips [aria-pressed="true"]', br).map(b => b.textContent).join(", ");
-      const body = [need && `${br.dataset.need}: ${need}`, f.get("name") && `${f.get("name")}`, f.get("company") && `${f.get("company")}`, "", f.get("msg") || ""].filter(x => x !== false && x !== null).join("\n");
+      const body = sentence();
       br.dataset.body = body;
+      fill(true);
+      const said = $("[data-brief-said]", br); if (said) said.textContent = body;
+      br.classList.add("is-done"); doneEl.hidden = false;
       location.href = `mailto:${br.dataset.to}?subject=${encodeURIComponent(br.dataset.subject)}&body=${encodeURIComponent(body)}`;
     });
   }
