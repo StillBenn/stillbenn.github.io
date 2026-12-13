@@ -376,7 +376,7 @@ html:not(.is-loaded) .hero__text, html:not(.is-loaded) .hd { opacity: 0; }
 @media (max-width: 860px) {
   .hd { mix-blend-mode: normal; }
   .hd__nav, .hd__langs { display: none; }
-  .hd__menu { display: inline-flex; align-items: center; }
+  .hd__menu { display: inline-flex; align-items: center; margin-left: auto; }
   .hero__text { max-width: none; }
   .hero { padding-bottom: 100px; }
   .hero__h { font-size: clamp(42px, 12.4vw, 64px); }
@@ -426,3 +426,122 @@ html:not(.is-loaded) .hero__text, html:not(.is-loaded) .hd { opacity: 0; }
 .brief.is-picking .say__in { opacity: .5; transition: opacity .4s; }
 /* the work list has its own stage: the stone stays a faint presence behind it */
 .is-work .stage { opacity: .35; }
+
+/* ================================================================== the world (home)
+   One fixed canvas, the hall. Each section below is one leg of the camera's journey; its text is pinned
+   over the scene while the leg plays, and leaves as the camera moves on. */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.world { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100lvh; z-index: 0; display: block; }
+.world--off { background: radial-gradient(70% 60% at 50% 60%, #17151a, var(--void)); }
+.is-flying .journey, .is-flying .hd { opacity: 0; transition: opacity .5s var(--ease); }
+.journey { position: relative; z-index: 2; pointer-events: none; }
+.journey a, .journey button, .journey input, .journey select, .journey textarea { pointer-events: auto; }
+.journey .end, .journey .ft { pointer-events: auto; }
+
+/* a pinned leg: the caption holds still while the camera travels behind it */
+.split, .ws, .more, .sv { position: relative; }
+.split { height: 240vh; }
+.ws { height: 230vh; }
+.more { height: 220vh; }
+.sv { height: 240vh; }
+.split__pin, .ws__pin, .more__pin, .sv__pin { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0 var(--pad); }
+
+/* every caption arrives and leaves with the leg: [data-scene].is-here is set from the page (app.js) */
+.split__pin > *, .ws__cap > *, .more__pin > *, .sv__pin > * {
+  opacity: 0; transform: translateY(28px); filter: blur(6px);
+  transition: opacity .9s var(--ease), transform 1.2s var(--ease), filter 1s var(--ease); transition-delay: calc(var(--d, 0) * 70ms); }
+.is-here .split__pin > *, .is-here .ws__cap > *, .is-here .more__pin > *, .is-here .sv__pin > * { opacity: 1; transform: none; filter: none; }
+.is-past .split__pin > *, .is-past .ws__cap > *, .is-past .more__pin > *, .is-past .sv__pin > * { opacity: 0; transform: translateY(-22px); filter: blur(6px); transition-delay: 0s; }
+.ws__cap > :nth-child(2) { --d: 1; } .ws__cap > :nth-child(3) { --d: 2; } .ws__cap > :nth-child(4) { --d: 3; } .ws__cap > :nth-child(5) { --d: 4; }
+
+/* split: the promise, spoken while the stone opens */
+.split__pin { display: grid; place-content: end center; text-align: center; padding-bottom: clamp(60px, 13vh, 140px); }
+.split__p { max-width: 18ch; margin: 0 auto; font: 300 clamp(30px, 3.2vw, 58px)/1.06 var(--display); letter-spacing: -.02em; text-shadow: 0 2px 40px rgba(6, 6, 7, .9); }
+.split__d { --d: 2; margin: 26px auto 0; max-width: 40ch; font-size: 17px; line-height: 1.6; color: var(--t2); text-shadow: 0 1px 24px rgba(6, 6, 7, .95); }
+
+/* a client's slab: name, line, door */
+.ws__pin { display: flex; align-items: center; }
+.ws--r .ws__pin { justify-content: flex-end; }
+.ws__cap { width: min(34vw, 520px); }
+.ws__no { font: 400 13px/1 var(--sans); color: var(--t3); font-variant-numeric: tabular-nums; margin-bottom: 26px; }
+.ws__no span { color: var(--t1); }
+.ws__name { font: 300 clamp(44px, 5.4vw, 98px)/.95 var(--display); letter-spacing: -.024em; }
+.ws__name a { display: inline-block; transition: transform .8s var(--ease); }
+.ws__name a:hover { transform: translateX(10px); }
+.ws__type { margin-top: 22px; font-size: 15px; color: var(--t3); }
+.ws__one { margin-top: 18px; max-width: 40ch; color: var(--t2); font-size: 17px; line-height: 1.6; }
+.ws__go { display: inline-flex; align-items: center; gap: 14px; margin-top: 30px; min-height: 48px; color: var(--t1); font-size: 16px; }
+.ws__go i { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; font-style: normal; box-shadow: inset 0 0 0 1px var(--line-2); transition: box-shadow .6s var(--ease); }
+.ws__go:hover i { box-shadow: inset 0 0 0 1px rgba(240, 170, 108, .75), 0 0 24px rgba(240, 170, 108, .25); }
+.ws__fallback { display: none; }
+.no-world .ws__fallback { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-top: 28px; }
+
+/* the studio's own pieces: a row of small slabs; their names are pinned under them by the scene */
+.more__pin { display: flex; flex-direction: column; justify-content: space-between; padding-top: clamp(110px, 17vh, 170px); padding-bottom: clamp(40px, 8vh, 80px); }
+.more__k { max-width: 22ch; margin: 0 auto; text-align: center; font: 300 clamp(26px, 2.5vw, 44px)/1.12 var(--display); letter-spacing: -.016em; }
+.more__all { --d: 3; text-align: center; }
+.more__labels { position: fixed; inset: 0; pointer-events: none; }
+.row-l { position: absolute; left: 0; top: 0; display: flex; gap: 10px; align-items: baseline; white-space: nowrap; padding: 12px 6px; font: 400 15px/1 var(--sans); color: var(--t2);
+  opacity: 0; transition: opacity .6s var(--ease), color .4s; will-change: transform; }
+.row-l span { font-size: 11px; color: var(--t3); font-variant-numeric: tabular-nums; }
+.row-l.is-on { opacity: 1; }
+.row-l.is-hot, .row-l:hover { color: var(--t1); }
+.no-world .more__labels { position: static; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px; }
+.no-world .row-l { position: static; opacity: 1; }
+
+/* services: the hall seen from its far end, the list held on the left */
+.sv__pin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: center; gap: 0 6vw; }
+.sv__h { grid-column: 1; font: 300 clamp(40px, 4.6vw, 84px)/.96 var(--display); letter-spacing: -.024em; margin-bottom: clamp(30px, 6vh, 60px); }
+.sv__list { grid-column: 1; --d: 1; list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.sv__list a { display: grid; grid-template-columns: 44px 1fr; gap: 4px 10px; padding: 14px 0; transition: opacity .5s; }
+.sv__list:hover a:not(:hover) { opacity: .45; }
+.sv__list h3 { font: 300 clamp(22px, 1.9vw, 32px)/1.15 var(--display); letter-spacing: -.012em; transition: transform .7s var(--ease); }
+.sv__list a:hover h3 { transform: translateX(8px); }
+.sv__list p { grid-column: 2; color: var(--t2); font-size: 15px; line-height: 1.55; max-width: 44ch; }
+.sv__no { font: 400 12px/2.6 var(--sans); color: var(--t3); }
+.sv__clients { grid-column: 1; --d: 3; margin-top: clamp(26px, 5vh, 50px); display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; font-size: 15px; color: var(--t2); }
+.sv__clients h3 { font: 400 13px/1 var(--sans); color: var(--t3); margin-right: 8px; }
+.sv__clients ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 0; margin: 0; padding: 0; }
+.sv__clients li { white-space: nowrap; }
+.sv__clients li:not(:last-child)::after { content: "/"; margin: 0 12px; color: var(--t3); }
+
+/* the close: the stone turns to you; the question sits on its left */
+.close { position: relative; }
+.close .end { padding-top: 45vh; }
+.close .end__in { min-height: 70vh; }
+
+@media (max-width: 860px) {
+  .split { height: 200vh; } .ws { height: 210vh; } .more { height: 200vh; } .sv { height: auto; }
+  .split__pin { padding-bottom: 90px; }
+  .ws__pin, .ws--r .ws__pin { align-items: flex-end; justify-content: flex-start; padding-bottom: 46px; }
+  .ws__cap { width: auto; }
+  .ws__name { font-size: clamp(40px, 11vw, 58px); }
+  .ws__no { margin-bottom: 16px; }
+  .ws__one { font-size: 15px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .ws__go { margin-top: 18px; }
+  .ws__cap { background: linear-gradient(transparent, rgba(6, 6, 7, .78) 30%); margin: 0 calc(-1 * var(--pad)); padding: 60px var(--pad) 0; }
+  .more__k { font-size: 26px; }
+  .sv__pin { position: relative; height: auto; display: block; padding-top: 30vh; padding-bottom: 10vh; }
+  .sv__pin > * { opacity: 1; transform: none; filter: none; }
+  .sv__pin { background: linear-gradient(rgba(6, 6, 7, 0), rgba(6, 6, 7, .82) 34%); }
+  .close .end { padding-top: 60vh; }
+}
+.more__pin > .more__labels, .is-past .more__pin > .more__labels { opacity: 1; transform: none; filter: none; }
+
+/* services sit on a soft shade so the list never fights the screens behind it */
+.sv__pin::before { content: ""; position: absolute; inset: 0 40% 0 0; z-index: -1; background: linear-gradient(90deg, rgba(6, 6, 7, .86), rgba(6, 6, 7, .6) 60%, rgba(6, 6, 7, 0)); opacity: 0; transition: opacity .9s var(--ease); }
+.is-here .sv__pin::before { opacity: 1; }
+.sv__pin { isolation: isolate; }
+/* the footer is its own floor: the stone ends above it, never behind its links */
+.is-world .ft { background: var(--void); }
+@media (max-width: 860px) {
+  .sv__pin::before { display: none; }
+}
+/* no WebGL: the page is still complete, a plain dark film strip of the same work */
+.no-world .split__pin > *, .no-world .ws__cap > *, .no-world .more__pin > *, .no-world .sv__pin > * { opacity: 1; transform: none; filter: none; }
+.no-world .split, .no-world .ws, .no-world .more { height: auto; }
+.no-world .split__pin, .no-world .ws__pin, .no-world .more__pin { position: relative; height: auto; padding-top: 18vh; padding-bottom: 10vh; }
+.no-world .ws--r .ws__pin { justify-content: flex-start; }
+.no-world .ws__cap { width: min(100%, 760px); background: none; margin: 0; padding: 0; }
+.no-world .ws__cap { display: flex; flex-direction: column; align-items: flex-start; }
+.no-world .ws__fallback { order: -1; margin: 0 0 30px; }
