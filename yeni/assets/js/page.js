@@ -4414,12 +4414,17 @@ void main() {
     glow = halo;
     // the flowers are lit by the mark; where they cross it they stand dark against the light
     // the flowers keep to the dark: a little of their colour, most of it where the mark lights them
-    f = mix(vec3(dot(f, vec3(.3, .59, .11))), f, .7);
-    // and their edges catch it: a thin rim where a petal turns toward the light
+    // they are photographed backlit, so the photograph already carries their light: keep its colour and
+    // its own rims, and let the mark only lift what stands near it
+    f = mix(vec3(dot(f, vec3(.3, .59, .11))), f, .94);
     float rim = fm * (1. - smoothstep(.0, .5, fm - .5)) * smoothstep(.0, .25, halo);
-    vec3 col = f * (.16 + 2.6 * halo) + white0 * rim * .18;
+    float near = smoothstep(.0, .5, halo);
+    vec3 col = f * (.5 + .9 * near) * (.85 + .15 * smoothstep(1., .3, abs(fu.x - .5) * 2.)) + white0 * rim * .08;
+    // the top of the screen is where words are set: the garden steps back under them
+    col *= .3 + .7 * smoothstep(.97, .7, p.y);
     vec3 white = vec3(1., .992, .975);
-    vec3 lit = white * (1. - fm * .93) + f * fm * .12;
+    // a petal in front of the light lets it through: it glows in its own colour instead of going black
+    vec3 lit = white * (1. - fm * .8) + f * fm * 1.5;
     col = mix(col, lit, g);
     col += white * halo * .16 * (1. - g);
     return col;
