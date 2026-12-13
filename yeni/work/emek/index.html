@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/yeni/assets/css/site.css?v=202612131856">
+<link rel="stylesheet" href="/yeni/assets/css/site.css?v=202612132208">
 <script>document.documentElement.classList.replace("no-js","js");</script>
 </head>
 <body class="is-paper is-case" data-base="/yeni/" data-lang="en">
@@ -36,15 +36,17 @@
   <a class="hd__logo" href="/yeni/" aria-label="Larisel"><svg class="mark" viewBox="-40 -1650 1890 1760" aria-hidden="true"><path transform="scale(1,-1)" d="M1357 997Q1416 1055 1463.5 1118.5Q1511 1182 1544.5 1244.0Q1578 1306 1596.0 1363.0Q1614 1420 1614 1467Q1614 1487 1610.0 1506.0Q1606 1525 1595.5 1539.5Q1585 1554 1567.5 1562.5Q1550 1571 1523 1571Q1466 1571 1407.5 1532.0Q1349 1493 1295 1419Q1253 1362 1218.5 1290.5Q1184 1219 1152.0 1138.0Q1120 1057 1089.0 969.0Q1058 881 1023 791Q974 665 925.5 560.0Q877 455 826.5 370.0Q776 285 723.5 219.5Q671 154 614 106Q662 92 720.5 77.5Q779 63 843.0 51.0Q907 39 973.0 31.0Q1039 23 1104 23Q1219 23 1305.0 52.0Q1391 81 1462.0 140.5Q1533 200 1596.5 289.5Q1660 379 1729 501L1780 593L1807 574L1755 482Q1660 314 1571.0 206.5Q1482 99 1396.5 37.5Q1311 -24 1227.5 -47.0Q1144 -70 1060 -70Q1003 -70 938.5 -60.0Q874 -50 806.5 -33.5Q739 -17 669.0 4.0Q599 25 531 46Q457 2 377.0 -18.5Q297 -39 205 -39Q142 -39 102.5 -30.5Q63 -22 40.0 -8.0Q17 6 8.5 24.0Q0 42 0 60Q0 96 23.0 118.0Q46 140 81.0 152.5Q116 165 158.0 169.5Q200 174 238 174Q321 174 395.5 160.5Q470 147 533 130Q564 166 594.5 214.0Q625 262 657.5 324.5Q690 387 725.0 465.5Q760 544 800 640Q863 790 913.5 917.5Q964 1045 1012.0 1149.0Q1060 1253 1109.5 1335.5Q1159 1418 1221 1478Q1290 1545 1365.0 1577.0Q1440 1609 1510 1609Q1557 1609 1588.5 1596.0Q1620 1583 1638.5 1560.5Q1657 1538 1664.5 1508.0Q1672 1478 1672 1443Q1672 1325 1597.5 1204.5Q1523 1084 1382 966ZM206 -3Q289 -3 351.0 12.0Q413 27 467 67Q434 77 397.5 87.5Q361 98 322.0 106.5Q283 115 243.5 120.5Q204 126 166 126Q107 126 73.5 110.5Q40 95 40 60Q40 47 46.5 35.5Q53 24 71.0 15.5Q89 7 121.5 2.0Q154 -3 206 -3Z"/></svg><span class="hd__name" lang="en">Larisel</span></a>
   <nav class="hd__nav" aria-label="Main"><a href="/yeni/work/" aria-current="page" data-hover><span class="roll"><span data-t="Work">Work</span></span><sup>09</sup></a><a href="/yeni/about/" data-hover><span class="roll"><span data-t="About">About</span></span></a><a href="/yeni/contact/" data-hover><span class="roll"><span data-t="Contact">Contact</span></span></a></nav>
   <div class="hd__langs" role="group" aria-label="Language"><a href="/yeni/work/emek/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/yeni/tr/work/emek/" hreflang="tr" lang="tr">TR</a><a href="/yeni/ru/work/emek/" hreflang="ru" lang="ru">RU</a></div>
-  <button class="hd__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu><span>Menu</span></button>
+  <button class="hd__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu data-open="Menu" data-close="Close"><span>Menu</span><i aria-hidden="true"></i></button>
 </header>
-<div class="menu" id="menu" hidden data-menu-panel>
-  <nav><a href="/yeni/">Home</a><a href="/yeni/work/">Work</a><a href="/yeni/about/">About</a><a href="/yeni/contact/">Contact</a></nav>
-  <div class="menu__langs"><a href="/yeni/work/emek/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/yeni/tr/work/emek/" hreflang="tr" lang="tr">TR</a><a href="/yeni/ru/work/emek/" hreflang="ru" lang="ru">RU</a></div>
-  <a class="menu__mail" href="mailto:studio@larisel.com">studio@larisel.com</a>
+<div class="rm" id="menu" hidden data-menu-panel>
+  <canvas class="rm__wall" data-relief aria-hidden="true"></canvas>
+  <nav class="rm__nav" aria-label="Menu"><a href="/yeni/" style="--i:0"><span>Home</span></a><a href="/yeni/work/" style="--i:1" aria-current="page"><span>Work</span></a><a href="/yeni/about/" style="--i:2"><span>About</span></a><a href="/yeni/contact/" style="--i:3"><span>Contact</span></a></nav>
+  <a class="rm__mail" href="mailto:studio@larisel.com">studio@larisel.com</a>
+  <a class="rm__all" href="/yeni/work/">All projects <i aria-hidden="true">→</i></a>
+  <div class="rm__langs"><a href="/yeni/work/emek/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/yeni/tr/work/emek/" hreflang="tr" lang="tr">TR</a><a href="/yeni/ru/work/emek/" hreflang="ru" lang="ru">RU</a></div>
 </div>
 
-<canvas class="stage" data-stage data-mode="dark" data-base="/yeni/" aria-hidden="true"></canvas>
+<canvas class="stage" data-stage data-mode="wall" data-base="/yeni/" aria-hidden="true"></canvas>
 <main id="main">
   <div class="sheet sheet--page" data-sheet>
     <article class="case">
@@ -71,19 +73,12 @@
       <blockquote class="case__quote" data-ink>“Health takes effort.”</blockquote>
       <p class="case__cta" data-reveal><a class="btn" href="https://emekhastanesi.com/" target="_blank" rel="noopener"><span class="roll"><span data-t="Visit the site">Visit the site</span></span><i aria-hidden="true">↗</i></a><a class="btn btn--ghost" href="/yeni/contact/"><span class="roll"><span data-t="Want a site like this one?">Want a site like this one?</span></span><i aria-hidden="true">→</i></a></p>
     </article>
-    <a class="next" href="/yeni/work/mza-cars/" data-cursor="View">
-      <span class="next__k">Next project</span>
-      <span class="next__title">MZA Cars</span>
-      <span class="next__type">Car buying service</span>
-      <span class="next__img"><img src="/media/mza-site.jpg?v=1" alt="" loading="lazy" decoding="async"></span>
-    </a>
   </div>
   <section class="end" data-end aria-labelledby="end-h">
   <div class="end__in">
     <h2 class="end__q" id="end-h" data-ink><span>Have a project</span> <em>in mind?</em></h2>
     <div class="end__mail">
-      <a class="mail" href="mailto:studio@larisel.com" data-cursor="Contact us">studio@larisel.com</a>
-      <button class="link" type="button" data-copy="studio@larisel.com" data-done="Copied">Copy</button>
+      <a class="mail" href="mailto:studio@larisel.com">studio@larisel.com</a>
     </div>
     <p class="end__note" data-reveal>We reply within one working day — with a price.</p>
     <a class="btn btn--light" href="/yeni/contact/" data-reveal><span class="roll"><span data-t="Contact us">Contact us</span></span><i aria-hidden="true">→</i></a>
@@ -102,7 +97,7 @@
 </section>
 
 </main>
-<div class="cursor" aria-hidden="true" data-cursor-el><span></span></div>
-<script src="/yeni/assets/js/app.js?v=202612131856" defer></script><script type="module" src="/yeni/assets/js/obsidian.js?v=202612131856"></script>
+<button class="snd" type="button" data-sound aria-pressed="false" aria-label="Sound"><i></i><i></i><i></i><i></i><i></i></button>
+<script src="/yeni/assets/js/app.js?v=202612132208" defer></script><script type="module" src="/yeni/assets/js/page.js?v=202612132208"></script>
 </body>
 </html>

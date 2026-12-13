@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/yeni/assets/css/site.css?v=202612131856">
+<link rel="stylesheet" href="/yeni/assets/css/site.css?v=202612132208">
 <script>document.documentElement.classList.replace("no-js","js");</script>
 </head>
 <body class="is-paper is-work" data-base="/yeni/" data-lang="ru">
@@ -36,15 +36,17 @@
   <a class="hd__logo" href="/yeni/ru/" aria-label="Larisel"><svg class="mark" viewBox="-40 -1650 1890 1760" aria-hidden="true"><path transform="scale(1,-1)" d="M1357 997Q1416 1055 1463.5 1118.5Q1511 1182 1544.5 1244.0Q1578 1306 1596.0 1363.0Q1614 1420 1614 1467Q1614 1487 1610.0 1506.0Q1606 1525 1595.5 1539.5Q1585 1554 1567.5 1562.5Q1550 1571 1523 1571Q1466 1571 1407.5 1532.0Q1349 1493 1295 1419Q1253 1362 1218.5 1290.5Q1184 1219 1152.0 1138.0Q1120 1057 1089.0 969.0Q1058 881 1023 791Q974 665 925.5 560.0Q877 455 826.5 370.0Q776 285 723.5 219.5Q671 154 614 106Q662 92 720.5 77.5Q779 63 843.0 51.0Q907 39 973.0 31.0Q1039 23 1104 23Q1219 23 1305.0 52.0Q1391 81 1462.0 140.5Q1533 200 1596.5 289.5Q1660 379 1729 501L1780 593L1807 574L1755 482Q1660 314 1571.0 206.5Q1482 99 1396.5 37.5Q1311 -24 1227.5 -47.0Q1144 -70 1060 -70Q1003 -70 938.5 -60.0Q874 -50 806.5 -33.5Q739 -17 669.0 4.0Q599 25 531 46Q457 2 377.0 -18.5Q297 -39 205 -39Q142 -39 102.5 -30.5Q63 -22 40.0 -8.0Q17 6 8.5 24.0Q0 42 0 60Q0 96 23.0 118.0Q46 140 81.0 152.5Q116 165 158.0 169.5Q200 174 238 174Q321 174 395.5 160.5Q470 147 533 130Q564 166 594.5 214.0Q625 262 657.5 324.5Q690 387 725.0 465.5Q760 544 800 640Q863 790 913.5 917.5Q964 1045 1012.0 1149.0Q1060 1253 1109.5 1335.5Q1159 1418 1221 1478Q1290 1545 1365.0 1577.0Q1440 1609 1510 1609Q1557 1609 1588.5 1596.0Q1620 1583 1638.5 1560.5Q1657 1538 1664.5 1508.0Q1672 1478 1672 1443Q1672 1325 1597.5 1204.5Q1523 1084 1382 966ZM206 -3Q289 -3 351.0 12.0Q413 27 467 67Q434 77 397.5 87.5Q361 98 322.0 106.5Q283 115 243.5 120.5Q204 126 166 126Q107 126 73.5 110.5Q40 95 40 60Q40 47 46.5 35.5Q53 24 71.0 15.5Q89 7 121.5 2.0Q154 -3 206 -3Z"/></svg><span class="hd__name" lang="en">Larisel</span></a>
   <nav class="hd__nav" aria-label="Main"><a href="/yeni/ru/work/" aria-current="page" data-hover><span class="roll"><span data-t="Проекты">Проекты</span></span><sup>09</sup></a><a href="/yeni/ru/about/" data-hover><span class="roll"><span data-t="О нас">О нас</span></span></a><a href="/yeni/ru/contact/" data-hover><span class="roll"><span data-t="Контакты">Контакты</span></span></a></nav>
   <div class="hd__langs" role="group" aria-label="Язык"><a href="/yeni/work/" hreflang="en" lang="en">EN</a><a href="/yeni/tr/work/" hreflang="tr" lang="tr">TR</a><a href="/yeni/ru/work/" hreflang="ru" lang="ru" aria-current="true">RU</a></div>
-  <button class="hd__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu><span>Меню</span></button>
+  <button class="hd__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu data-open="Меню" data-close="Закрыть"><span>Меню</span><i aria-hidden="true"></i></button>
 </header>
-<div class="menu" id="menu" hidden data-menu-panel>
-  <nav><a href="/yeni/ru/">Главная</a><a href="/yeni/ru/work/">Проекты</a><a href="/yeni/ru/about/">О нас</a><a href="/yeni/ru/contact/">Контакты</a></nav>
-  <div class="menu__langs"><a href="/yeni/work/" hreflang="en" lang="en">EN</a><a href="/yeni/tr/work/" hreflang="tr" lang="tr">TR</a><a href="/yeni/ru/work/" hreflang="ru" lang="ru" aria-current="true">RU</a></div>
-  <a class="menu__mail" href="mailto:studio@larisel.com">studio@larisel.com</a>
+<div class="rm" id="menu" hidden data-menu-panel>
+  <canvas class="rm__wall" data-relief aria-hidden="true"></canvas>
+  <nav class="rm__nav" aria-label="Menu"><a href="/yeni/ru/" style="--i:0"><span>Главная</span></a><a href="/yeni/ru/work/" style="--i:1" aria-current="page"><span>Проекты</span></a><a href="/yeni/ru/about/" style="--i:2"><span>О нас</span></a><a href="/yeni/ru/contact/" style="--i:3"><span>Контакты</span></a></nav>
+  <a class="rm__mail" href="mailto:studio@larisel.com">studio@larisel.com</a>
+  <a class="rm__all" href="/yeni/ru/work/">Все проекты <i aria-hidden="true">→</i></a>
+  <div class="rm__langs"><a href="/yeni/work/" hreflang="en" lang="en">EN</a><a href="/yeni/tr/work/" hreflang="tr" lang="tr">TR</a><a href="/yeni/ru/work/" hreflang="ru" lang="ru" aria-current="true">RU</a></div>
 </div>
 
-<canvas class="stage" data-stage data-mode="dark" data-base="/yeni/" aria-hidden="true"></canvas>
+<canvas class="stage" data-stage data-mode="wall" data-base="/yeni/" aria-hidden="true"></canvas>
 <main id="main">
   <div class="sheet sheet--page" data-sheet>
     <section class="wi">
@@ -52,47 +54,47 @@
       <div class="wi__filter" role="group" aria-label="Показать"><button type="button" data-filter="all" aria-pressed="true">Все<sup>09</sup></button><button type="button" data-filter="corporate" aria-pressed="false">Сайты брендов<sup>04</sup></button><button type="button" data-filter="film" aria-pressed="false">Сайты-фильмы<sup>02</sup></button><button type="button" data-filter="configurator" aria-pressed="false">3D-конфигураторы<sup>02</sup></button><button type="button" data-filter="bot" aria-pressed="false">Боты<sup>01</sup></button></div>
       <div class="wl__wrap">
         <ol class="wl" data-worklist><li class="wl__item" data-cat="corporate" data-reveal>
-  <a class="wl__row" href="/yeni/ru/work/gypsy-girl/" data-cursor="Смотреть" data-preview="/media/gypsy-site.mp4?v=1" data-poster="/media/gypsy-site-cover.jpg?v=1" style="--z:1.05;--o:50% 50%;--f:contrast(1.25) brightness(.95)">
+  <a class="wl__row" href="/yeni/ru/work/gypsy-girl/" data-preview="/media/gypsy-site.mp4?v=1" data-poster="/media/gypsy-site-cover.jpg?v=1" style="--z:1.05;--o:50% 50%;--f:contrast(1.25) brightness(.95)">
     <span class="wl__name">Gypsy Girl<sup>01</sup></span>
     <span class="wl__meta">Премиальный бренд сладостей · Для клиента, 2026</span>
     <span class="wl__thumb"><img src="/media/gypsy-site-cover.jpg?v=1" alt="" loading="lazy" decoding="async"></span>
   </a></li><li class="wl__item" data-cat="film" data-reveal>
-  <a class="wl__row" href="/yeni/ru/work/kitlax/" data-cursor="Смотреть" data-preview="/media/kitlax-site.mp4?v=5" data-poster="/media/kitlax-site.jpg?v=5">
+  <a class="wl__row" href="/yeni/ru/work/kitlax/" data-preview="/media/kitlax-site.mp4?v=5" data-poster="/media/kitlax-site.jpg?v=5">
     <span class="wl__name">Kıtlax<sup>02</sup></span>
     <span class="wl__meta">Бренд снеков · Для клиента, 2026</span>
     <span class="wl__thumb"><img src="/media/kitlax-site.jpg?v=5" alt="" loading="lazy" decoding="async"></span>
   </a></li><li class="wl__item" data-cat="corporate" data-reveal>
-  <a class="wl__row" href="/yeni/ru/work/emek/" data-cursor="Смотреть" data-preview="/media/emek-site.mp4?v=1" data-poster="/media/emek-site.jpg?v=1">
+  <a class="wl__row" href="/yeni/ru/work/emek/" data-preview="/media/emek-site.mp4?v=1" data-poster="/media/emek-site.jpg?v=1">
     <span class="wl__name">Больница Emek<sup>03</sup></span>
     <span class="wl__meta">Сайт больницы · Для клиента, 2026</span>
     <span class="wl__thumb"><img src="/media/emek-site.jpg?v=1" alt="" loading="lazy" decoding="async"></span>
   </a></li><li class="wl__item" data-cat="corporate" data-reveal>
-  <a class="wl__row" href="/yeni/ru/work/mza-cars/" data-cursor="Смотреть" data-preview="/media/mza-site.mp4?v=1" data-poster="/media/mza-site.jpg?v=1">
+  <a class="wl__row" href="/yeni/ru/work/mza-cars/" data-preview="/media/mza-site.mp4?v=1" data-poster="/media/mza-site.jpg?v=1">
     <span class="wl__name">MZA Cars<sup>04</sup></span>
     <span class="wl__meta">Выкуп автомобилей · Для клиента, 2026</span>
     <span class="wl__thumb"><img src="/media/mza-site.jpg?v=1" alt="" loading="lazy" decoding="async"></span>
   </a></li><li class="wl__item" data-cat="configurator" data-reveal>
-  <a class="wl__row" href="/yeni/ru/work/furniture/" data-cursor="Смотреть" data-preview="/media/chair-config.mp4?v=5" data-poster="/media/chair-config.jpg?v=5">
+  <a class="wl__row" href="/yeni/ru/work/furniture/" data-preview="/media/chair-config.mp4?v=5" data-poster="/media/chair-config.jpg?v=5">
     <span class="wl__name">Мебель Larisel<sup>05</sup></span>
     <span class="wl__meta">Страница мебельного магазина · Работа студии, 2026</span>
     <span class="wl__thumb"><img src="/media/chair-config.jpg?v=5" alt="" loading="lazy" decoding="async"></span>
   </a></li><li class="wl__item" data-cat="configurator" data-reveal>
-  <a class="wl__row" href="/yeni/ru/work/interiors/" data-cursor="Смотреть" data-preview="/media/room-config.mp4?v=5" data-poster="/media/room-config.jpg?v=5">
+  <a class="wl__row" href="/yeni/ru/work/interiors/" data-preview="/media/room-config.mp4?v=5" data-poster="/media/room-config.jpg?v=5">
     <span class="wl__name">Интерьеры Larisel<sup>06</sup></span>
     <span class="wl__meta">Конфигуратор кухни и интерьера · Работа студии, 2026</span>
     <span class="wl__thumb"><img src="/media/room-config.jpg?v=5" alt="" loading="lazy" decoding="async"></span>
   </a></li><li class="wl__item" data-cat="film" data-reveal>
-  <a class="wl__row" href="/yeni/ru/work/cafe/" data-cursor="Смотреть" data-preview="/media/cafe-design.mp4?v=3" data-poster="/media/cafe-design.jpg?v=3">
+  <a class="wl__row" href="/yeni/ru/work/cafe/" data-preview="/media/cafe-design.mp4?v=3" data-poster="/media/cafe-design.jpg?v=3">
     <span class="wl__name">Larisel Café<sup>07</sup></span>
     <span class="wl__meta">Сайт кофейни · Работа студии, 2026</span>
     <span class="wl__thumb"><img src="/media/cafe-design.jpg?v=3" alt="" loading="lazy" decoding="async"></span>
   </a></li><li class="wl__item" data-cat="corporate" data-reveal>
-  <a class="wl__row" href="/yeni/ru/work/larisel-group/" data-cursor="Смотреть" data-preview="/media/group-site.mp4?v=3" data-poster="/media/group-site.jpg?v=3">
+  <a class="wl__row" href="/yeni/ru/work/larisel-group/" data-preview="/media/group-site.mp4?v=3" data-poster="/media/group-site.jpg?v=3">
     <span class="wl__name">Larisel Group<sup>08</sup></span>
     <span class="wl__meta">Корпоративный сайт · Работа студии, 2026</span>
     <span class="wl__thumb"><img src="/media/group-site.jpg?v=3" alt="" loading="lazy" decoding="async"></span>
   </a></li><li class="wl__item" data-cat="bot" data-reveal>
-  <a class="wl__row" href="/yeni/ru/work/order-bot/" data-cursor="Смотреть" data-preview="/media/loop/order-bot-16x9.mp4" data-poster="/media/loop/order-bot-16x9.jpg">
+  <a class="wl__row" href="/yeni/ru/work/order-bot/" data-preview="/media/loop/order-bot-16x9.mp4" data-poster="/media/loop/order-bot-16x9.jpg">
     <span class="wl__name">Бот заказов Larisel<sup>09</sup></span>
     <span class="wl__meta">Телеграм-бот · Работа студии, 2026</span>
     <span class="wl__thumb"><img src="/media/loop/order-bot-16x9.jpg" alt="" loading="lazy" decoding="async"></span>
@@ -105,8 +107,7 @@
   <div class="end__in">
     <h2 class="end__q" id="end-h" data-ink><span>Есть проект</span> <em>на примете?</em></h2>
     <div class="end__mail">
-      <a class="mail" href="mailto:studio@larisel.com" data-cursor="Связаться с нами">studio@larisel.com</a>
-      <button class="link" type="button" data-copy="studio@larisel.com" data-done="Скопировано">Копировать</button>
+      <a class="mail" href="mailto:studio@larisel.com">studio@larisel.com</a>
     </div>
     <p class="end__note" data-reveal>Отвечаем в течение рабочего дня — сразу с ценой.</p>
     <a class="btn btn--light" href="/yeni/ru/contact/" data-reveal><span class="roll"><span data-t="Связаться с нами">Связаться с нами</span></span><i aria-hidden="true">→</i></a>
@@ -125,7 +126,7 @@
 </section>
 
 </main>
-<div class="cursor" aria-hidden="true" data-cursor-el><span></span></div>
-<script src="/yeni/assets/js/app.js?v=202612131856" defer></script><script type="module" src="/yeni/assets/js/obsidian.js?v=202612131856"></script>
+<button class="snd" type="button" data-sound aria-pressed="false" aria-label="Звук"><i></i><i></i><i></i><i></i><i></i></button>
+<script src="/yeni/assets/js/app.js?v=202612132208" defer></script><script type="module" src="/yeni/assets/js/page.js?v=202612132208"></script>
 </body>
 </html>

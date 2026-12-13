@@ -78,25 +78,24 @@
     addEventListener("scroll", check, { passive: true }); check();
   }
 
-  // ---------------------------------------------------------------- menu (small screens)
+  // ---------------------------------------------------------------- menu: the relief wall (drawn by the page's module)
   const mb = $("[data-menu]"), mp = $("[data-menu-panel]");
   if (mb && mp) {
+    const lab = $("span", mb);
+    let closing = 0;
     const set = open => {
+      if ((mb.getAttribute("aria-expanded") === "true") === open) return;
       mb.setAttribute("aria-expanded", open); root.classList.toggle("menu-open", open);
-      if (open) { mp.hidden = false; requestAnimationFrame(() => mp.classList.add("is-open")); }
-      else { mp.classList.remove("is-open"); setTimeout(() => { if (!mp.classList.contains("is-open")) mp.hidden = true; }, 700); }
+      lab.textContent = open ? mb.dataset.close : mb.dataset.open;
+      dispatchEvent(new CustomEvent("larisel:menu", { detail: { open } }));
+      clearTimeout(closing);
+      if (open) { mp.hidden = false; requestAnimationFrame(() => mp.classList.add("is-open")); window.__lenis && window.__lenis.stop(); }
+      else { mp.classList.remove("is-open"); window.__lenis && window.__lenis.start(); closing = setTimeout(() => { mp.hidden = true; }, 900); }
     };
     mb.addEventListener("click", () => set(mb.getAttribute("aria-expanded") !== "true"));
     addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
     $$("a", mp).forEach(a => a.addEventListener("click", () => set(false)));
   }
-
-  // ---------------------------------------------------------------- copy the address
-  $$("[data-copy]").forEach(b => b.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); } catch (_) { return; }
-    const t = b.textContent; b.textContent = b.dataset.done; b.classList.add("is-done");
-    setTimeout(() => { b.textContent = t; b.classList.remove("is-done"); }, 1800);
-  }));
 
   // ---------------------------------------------------------------- studio index: name list drives one big screen
   $$("[data-index]").forEach(ix => {
@@ -155,118 +154,8 @@
     addEventListener("scroll", g, { passive: true }); g();
   }
 
-  // ---------------------------------------------------------------- brief: one sentence with blanks -> mail
-  const br = $("[data-brief]");
-  if (br) {
-    const blanks = $$(".say__in", br), pick = $("[data-pick]", br), list = $("[data-list]", br);
-    const opts = $$("[role=option]", list);
-    let need = "";
-    // the stone behind the sentence closes as the blanks fill: tell it how complete the brief is
-    const fill = sent => {
-      const parts = [need !== "", ...blanks.map(x => x.textContent.trim().length > 1)];
-      dispatchEvent(new CustomEvent("larisel:brief", { detail: { p: parts.filter(Boolean).length / parts.length, sent: !!sent } }));
-    };
-    blanks.forEach((b, i) => {
-      b.addEventListener("input", () => { if (!b.textContent.trim()) b.textContent = ""; fill(); });
-      // plain text only, and Enter moves on rather than breaking the line
-      b.addEventListener("paste", e => { e.preventDefault(); d.execCommand("insertText", false, (e.clipboardData.getData("text/plain") || "").replace(/\s+/g, " ")); });
-      b.addEventListener("keydown", e => {
-        if (e.key !== "Enter") return;
-        e.preventDefault();
-        const order = [...$$(".say__in, [data-pick]", br)], k = order.indexOf(b);
-        (order[k + 1] || $("[type=submit]", br)).focus();
-      });
-    });
-    const label = $("span", pick);
-    pick.classList.add("is-empty");
-    const open = on => {
-      pick.setAttribute("aria-expanded", on); list.hidden = !on; br.classList.toggle("is-picking", on);
-      if (on) (opts.find(o => o.getAttribute("aria-selected") === "true") || opts[0]).focus();
-    };
-    pick.addEventListener("click", () => open(list.hidden));
-    opts.forEach((o, i) => {
-      o.addEventListener("click", () => {
-        need = o.dataset.v; label.textContent = need; pick.classList.remove("is-empty");
-        opts.forEach(x => x.setAttribute("aria-selected", x === o));
-        open(false); pick.focus(); fill();
-      });
-      o.addEventListener("keydown", e => {
-        if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); opts[(i + (e.key === "ArrowDown" ? 1 : opts.length - 1)) % opts.length].focus(); }
-        if (e.key === "Escape") { open(false); pick.focus(); }
-      });
-    });
-    d.addEventListener("pointerdown", e => { if (!list.hidden && !e.target.closest(".say__need")) open(false); });
-    const doneEl = $("[data-brief-done]", br);
-    // the e-mail is the sentence itself, as the visitor wrote it
-    const sentence = () => {
-      const c = $("[data-say]", br).cloneNode(true);
-      $$(".say__list", c).forEach(x => x.remove()); $$(".say__pick i", c).forEach(x => x.remove());
-      $$(".say__in", c).forEach(x => { if (!x.textContent.trim()) x.textContent = "…"; });
-      if (!need) $$(".say__pick span", c).forEach(x => x.textContent = "…");
-      return c.textContent.replace(/\s+/g, " ").trim();
-    };
-    $("[data-brief-copy]", br)?.addEventListener("click", e => {
-      const b = e.currentTarget, l = b.textContent;
-      navigator.clipboard?.writeText(`${br.dataset.subject}\n\n${br.dataset.body || ""}`).then(() => { b.textContent = b.dataset.done; setTimeout(() => b.textContent = l, 1800); });
-    });
-    $("[data-brief-again]", br)?.addEventListener("click", () => { br.classList.remove("is-done"); doneEl.hidden = true; fill(); });
-    br.addEventListener("submit", e => {
-      e.preventDefault();
-      const body = sentence();
-      br.dataset.body = body;
-      fill(true);
-      const said = $("[data-brief-said]", br); if (said) said.textContent = body;
-      br.classList.add("is-done"); doneEl.hidden = false;
-      location.href = `mailto:${br.dataset.to}?subject=${encodeURIComponent(br.dataset.subject)}&body=${encodeURIComponent(body)}`;
-    });
-  }
-
   // ---------------------------------------------------------------- small things
   $$("[data-year]").forEach(y => y.textContent = new Date().getFullYear());
   $$("[data-top]").forEach(b => b.addEventListener("click", () => scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" })));
 
-  // ---------------------------------------------------------------- cursor: a small ring that names what it is over
-  const cur = $("[data-cursor-el]");
-  if (cur && fine && !reduce) {
-    const lab = $("span", cur);
-    let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y;
-    root.classList.add("has-cursor");
-    addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; cur.classList.add("is-on"); }, { passive: true });
-    d.addEventListener("pointerleave", () => cur.classList.remove("is-on"));
-    const loop = () => { x += (tx - x) * .2; y += (ty - y) * .2; cur.style.transform = `translate3d(${x}px,${y}px,0)`; requestAnimationFrame(loop); };
-    loop();
-    d.addEventListener("pointerover", e => {
-      const t = e.target.closest("[data-cursor],a,button,[data-hover]");
-      cur.classList.toggle("is-label", !!(t && t.dataset.cursor));
-      cur.classList.toggle("is-link", !!t && !(t && t.dataset.cursor));
-      lab.textContent = t && t.dataset.cursor ? t.dataset.cursor : "";
-    });
-  }
-
-  // ---------------------------------------------------------------- contact: something silver moves under the paper
-  const fish = $("[data-fish]");
-  if (fish && !reduce) {
-    let t = 0;
-    const loop = () => {
-      t += 1 / 60;
-      const w = innerWidth, h = fish.parentElement.offsetHeight;
-      const p = (t % 26) / 26;                                  // one slow crossing every 26 s
-      const x = -0.25 * w + p * 1.5 * w, y = h * (.62 + Math.sin(p * Math.PI * 2) * .06);
-      const a = Math.cos(p * Math.PI * 2) * .06;
-      fish.style.transform = `translate3d(${x}px,${y}px,0) rotate(${a}rad)`;
-      fish.style.setProperty("--tail", Math.sin(t * 3.1).toFixed(3));
-      requestAnimationFrame(loop);
-    };
-    loop();
-  }
-
-  // ---------------------------------------------------------------- prefetch the next project while the reader is still here
-  const nx = $(".next");
-  if (nx && HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
-    const s = d.createElement("script"); s.type = "speculationrules";
-    s.textContent = JSON.stringify({ prerender: [{ source: "list", urls: [nx.getAttribute("href")] }] });
-    d.head.append(s);
-  } else if (nx) {
-    const l = d.createElement("link"); l.rel = "prefetch"; l.href = nx.getAttribute("href"); d.head.append(l);
-  }
 })();
