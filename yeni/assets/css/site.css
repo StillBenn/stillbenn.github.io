@@ -8,6 +8,13 @@
 @font-face { font-family: "Manrope"; src: url("/fonts/manrope-cyrillic.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: "Manrope"; src: url("/fonts/manrope-latin-ext.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "Manrope"; src: url("/fonts/manrope-latin.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* the display face: an editorial Garamond for headings (OFL, Latin, Turkish and Cyrillic) */
+@font-face { font-family: "Cormorant Garamond"; src: url("/fonts/cormorant-garamond-cyrillic-italic.woff2") format("woff2"); font-style: italic; font-weight: 300 700; font-display: swap; size-adjust: 113%; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Cormorant Garamond"; src: url("/fonts/cormorant-garamond-latin-ext-italic.woff2") format("woff2"); font-style: italic; font-weight: 300 700; font-display: swap; size-adjust: 113%; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; src: url("/fonts/cormorant-garamond-latin-italic.woff2") format("woff2"); font-style: italic; font-weight: 300 700; font-display: swap; size-adjust: 113%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant Garamond"; src: url("/fonts/cormorant-garamond-cyrillic.woff2") format("woff2"); font-style: normal; font-weight: 300 700; font-display: swap; size-adjust: 113%; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Cormorant Garamond"; src: url("/fonts/cormorant-garamond-latin-ext.woff2") format("woff2"); font-style: normal; font-weight: 300 700; font-display: swap; size-adjust: 113%; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; src: url("/fonts/cormorant-garamond-latin.woff2") format("woff2"); font-style: normal; font-weight: 300 700; font-display: swap; size-adjust: 113%; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 /* ------------------------------------------------------------------ tokens: obsidian */
 :root {
   --void: #060607;            /* the room the stone stands in; never pure black */
@@ -22,7 +29,8 @@
   --line: rgba(230, 226, 218, .11);
   --line-2: rgba(230, 226, 218, .22);
   --sans: "Manrope", system-ui, sans-serif;
-  --display: "Jost", "Manrope", system-ui, sans-serif;
+  --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --brand: "Jost", "Manrope", system-ui, sans-serif;
   --pad: clamp(22px, 4.4vw, 72px);
   --ease: cubic-bezier(.22, .9, .2, 1);
   --ease-io: cubic-bezier(.76, 0, .18, 1);
@@ -63,14 +71,14 @@ main, .ft--solo { position: relative; z-index: 1; }
 .loader__mark .mark { fill: none; stroke: currentColor; stroke-width: 12; stroke-dasharray: 9000; stroke-dashoffset: 9000; animation: draw 3.2s var(--ease) forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .loader__row { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(24px, 5vh, 48px); display: flex; justify-content: space-between; align-items: end; font: 400 13px/1 var(--sans); color: var(--t3); }
-.loader__count b { font: 200 clamp(28px, 2.6vw, 40px)/.8 var(--display); letter-spacing: -.013em; color: var(--t2); font-variant-numeric: tabular-nums; }
+.loader__count b { font: 200 clamp(28px, 2.6vw, 40px)/.8 var(--display); letter-spacing: -.013em; color: var(--t2); font-variant-numeric: lining-nums tabular-nums; }
 
 /* ------------------------------------------------------------------ header */
 .hd { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; gap: clamp(16px, 3vw, 44px); padding: 24px var(--pad); transition: transform .8s var(--ease); mix-blend-mode: difference; color: #e6e2da; }
 .hd.is-hidden { transform: translateY(-120%); }
 .hd__logo { display: flex; align-items: center; gap: 12px; }
 .hd__logo .mark { width: 28px; height: auto; }
-.hd__name { font: 400 20px/1 var(--display); letter-spacing: .01em; }
+.hd__name { font: 400 20px/1 var(--brand); letter-spacing: .01em; }
 .hd__menu { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 400 15px/1 var(--sans); letter-spacing: -.01em; }
 .hd__menu i { position: relative; width: 18px; height: 8px; }
 .hd__menu i::before, .hd__menu i::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: currentColor; transition: transform .6s var(--ease); }
@@ -206,7 +214,7 @@ html:not(.is-loaded) .hero__text, html:not(.is-loaded) .hd { opacity: 0; }
 .end { position: relative; z-index: 1; padding-top: clamp(160px, 26vh, 300px); }
 .end__in { padding: 0 var(--pad) clamp(100px, 16vh, 180px); }
 .end__q { font: 200 clamp(46px, 7.4vw, 128px)/.94 var(--display); letter-spacing: -.025em; max-width: 13ch; }
-.end__q em { color: var(--t2); white-space: nowrap; }
+.end__q em { color: var(--t2); white-space: nowrap; font-style: italic; }
 .end__mail { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px; margin-top: clamp(40px, 7vh, 72px); }
 .mail { font: 300 clamp(28px, 4.2vw, 72px)/1.05 var(--display); letter-spacing: -.018em; padding-bottom: 6px;
   background: linear-gradient(90deg, var(--fire), var(--ice)) 0 100% / 0 1px no-repeat; transition: background-size 1s var(--ease); }
