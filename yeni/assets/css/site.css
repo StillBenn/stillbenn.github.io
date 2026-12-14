@@ -539,21 +539,26 @@ html:not(.is-loaded) .hero__text, html:not(.is-booted) .hd { opacity: 0; }
 /* about: the opening, then five chapters; each holds still while its numeral stands */
 .ab { position: relative; z-index: 1; }
 .ab__ch { position: relative; height: 230vh; }
-.ab__pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: flex-end; padding: 0 var(--pad) clamp(70px, 12vh, 130px); }
+/* one stage holds still over the whole page; every chapter's words are layered in it and change in place */
+.ab__stage { position: sticky; top: 0; z-index: 1; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; display: grid; pointer-events: none; }
+.ab__pin { grid-area: 1 / 1; display: flex; align-items: flex-end; padding: 0 var(--pad) clamp(70px, 12vh, 130px); }
+.ab__pin.is-here .ab__txt { pointer-events: auto; }
 .ab__txt { max-width: 40ch; }
-/* words leave quickly and all at once (their page is already moving), and arrive slowly, one after another */
-.ab__txt > * { opacity: 0; transform: translateY(14px); filter: blur(4px); transition: opacity .9s cubic-bezier(.4, 0, .2, 1), transform 1.1s cubic-bezier(.4, 0, .2, 1), filter .9s; }
-.is-loaded .ab__ch.is-here .ab__txt > * { transition: opacity 1.6s var(--ease), transform 1.9s var(--ease), filter 1.5s var(--ease); transition-delay: calc(.15s + var(--d, 0) * 140ms); }
+/* words leave together, drifting up into a soft blur; the next ones settle out of a blur below, one after another */
+.ab__txt > * { opacity: 0; transform: translateY(-12px); filter: blur(8px); transition: opacity 1s cubic-bezier(.45, 0, .2, 1), transform 1.3s cubic-bezier(.45, 0, .2, 1), filter 1.1s cubic-bezier(.45, 0, .2, 1); }
+.ab__pin:not(.is-here) .ab__txt > * { transition-delay: 0s; }
+.ab__pin:not(.is-here):not(.was-here) .ab__txt > * { transform: translateY(18px); transition: none; }
+.is-loaded .ab__pin.is-here .ab__txt > * { transition: opacity 1.8s var(--ease), transform 2.2s var(--ease), filter 1.8s var(--ease); transition-delay: calc(.2s + var(--d, 0) * 160ms); }
 .ab__txt > :nth-child(2) { --d: 1; } .ab__txt > :nth-child(3) { --d: 2; } .ab__txt > :nth-child(4) { --d: 3; }
-.is-loaded .ab__ch.is-here .ab__txt > * { opacity: 1; transform: none; filter: none; }
+.is-loaded .ab__pin.is-here .ab__txt > * { opacity: 1; transform: none; filter: none; }
 .ab__no { font: 400 13px/1 var(--sans); color: var(--t3); margin-bottom: 18px; }
 .ab__h { font: 300 clamp(34px, 3.4vw, 56px)/1 var(--display); letter-spacing: -.02em; color: var(--t1); }
 .ab__p { margin-top: 26px; font: 300 clamp(17px, 1.25vw, 20px)/1.55 var(--sans); color: #d3cfc7; }
 .ab__go { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 30px; }
-.ab__ch--open .ab__pin { align-items: flex-start; justify-content: center; text-align: center; padding-top: clamp(110px, 15vh, 160px); }
+.ab__pin--open { align-items: flex-start; justify-content: center; text-align: center; padding-top: clamp(110px, 15vh, 160px); }
 .ab__slogan { font: 200 clamp(40px, 4.6vw, 84px)/1 var(--display); letter-spacing: -.026em; color: var(--t1); }
-.ab__ch--open .ab__p { margin: 22px auto 0; max-width: 46ch; }
-.ab__ch--open .ab__txt { max-width: none; }
+.ab__pin--open .ab__p { margin: 22px auto 0; max-width: 46ch; }
+.ab__pin--open .ab__txt { max-width: none; }
 .is-garden .hd, .is-garden .ab__txt, .is-garden .cx__in { text-shadow: 0 1px 24px rgba(6, 6, 7, .9); }
 /* the words keep a pool of night around them, so the garden never reads through them */
 .is-garden .ab__txt, .is-garden .cx__in { isolation: isolate; }
@@ -561,7 +566,7 @@ html:not(.is-loaded) .hero__text, html:not(.is-booted) .hd { opacity: 0; }
 .is-garden .ab__txt { position: relative; }
 .is-garden .ab__txt::before, .is-garden .cx__in::before { content: ""; position: absolute; inset: -70px -110px; z-index: -1; pointer-events: none;
   background: radial-gradient(closest-side, rgba(5, 5, 6, .86), rgba(5, 5, 6, .6) 55%, rgba(5, 5, 6, 0)); opacity: 0; transition: opacity 1.2s var(--ease); }
-.is-loaded .ab__ch.is-here .ab__txt::before, .is-loaded .cx__in::before { opacity: 1; }
+.is-loaded .ab__pin.is-here .ab__txt::before, .is-loaded .cx__in::before { opacity: 1; }
 .btn:focus-visible, .wi__filter button:focus-visible { outline: 1px solid var(--fire); outline-offset: 6px; }
 
 @media (max-width: 860px) {
@@ -573,7 +578,7 @@ html:not(.is-loaded) .hero__text, html:not(.is-booted) .hd { opacity: 0; }
   .ab__ch { height: 190vh; }
   .ab__pin { padding-bottom: 110px; }
   .ab__p { margin-top: 16px; }
-  .ab__ch--open .ab__pin { padding-top: 120px; }
+  .ab__pin--open { padding-top: 120px; }
 }
 
 /* the links stay readable over the light that breaks through the wall */
