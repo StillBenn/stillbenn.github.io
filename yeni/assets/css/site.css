@@ -64,6 +64,15 @@ main, .gnav { transition: opacity .9s cubic-bezier(.22, 1, .36, 1), transform 1.
 .is-leaving .stage, .is-leaving .wall { opacity: .3; transform: scale(1.025); filter: blur(3px); transition-duration: .5s; transition-timing-function: cubic-bezier(.65, 0, .35, 1); }
 .is-arriving main, .is-arriving .gnav { opacity: 0; transform: translateY(2vh); filter: blur(3px); transition: none; }
 .is-arriving .stage, .is-arriving .wall { opacity: 0; transform: scale(.985); filter: blur(4px); transition: none; }
+/* list -> project: the chosen name flies to its page; the stone holds still, only the words change */
+.flight { position: fixed; z-index: 85; margin: 0; pointer-events: none; white-space: nowrap; transform-origin: 0 0;
+  font-family: var(--display); line-height: 1; color: var(--t1); text-shadow: 0 2px 30px rgba(6, 6, 7, .85); will-change: transform; }
+.is-flight .is-leaving .stage, .is-flight.is-leaving .stage, .is-flight.is-leaving .wall, .is-flight.is-arriving .stage { transform: none; filter: none; }
+.is-flight .veil.is-on { opacity: .2; }
+.case__title.is-landing { opacity: 0; }
+.case__title { transition: opacity .38s ease-in; }
+.case__title.is-in .w > span, .case__title.is-landing .w > span { transition-delay: 0s; }
+.is-flight .case__title .w > span { transform: none; opacity: 1; filter: none; transition: none; }
 @media (prefers-reduced-motion: reduce) { .is-leaving main, .is-leaving .stage, .is-leaving .wall, .is-arriving main, .is-arriving .stage, .is-arriving .wall { transform: none; filter: none; } }
 
 /* ------------------------------------------------------------------ the stage */
@@ -142,7 +151,7 @@ a:hover .roll > span, button:hover .roll > span, a:focus-visible .roll > span { 
 @keyframes drip { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
 .hero__scroll.is-gone { opacity: 0; }
 html:not(.is-loaded) .hero__text, html:not(.is-booted) .hd { opacity: 0; }
-.hero__text, .hd { transition: opacity 1.2s .6s, transform .8s var(--ease); }
+.hero__text, .hd { transition: opacity .9s .15s, transform .8s var(--ease); }
 
 .statement { position: relative; height: 200vh; text-align: center; }
 .statement__pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; place-content: center; padding: 0 var(--pad); }
@@ -519,7 +528,7 @@ html:not(.is-loaded) .hero__text, html:not(.is-booted) .hd { opacity: 0; }
 .cx__h { font: 300 clamp(28px, 2.4vw, 40px)/1.05 var(--display); letter-spacing: -.016em; color: var(--t1); }
 .cx__line { margin-top: 22px; font: 300 17px/1.45 var(--sans); color: var(--t2); max-width: 26ch; }
 .cx__mails { margin-top: 26px; margin-bottom: 6px; }
-.cx__mail { display: inline-block; padding: 8px 0; font: 400 21px/1.3 var(--sans); color: var(--t1);
+.cx__mail { display: inline-block; padding: 8px 0; font: 400 clamp(22px, 1.9vw, 26px)/1.3 var(--sans); color: var(--t1);
   background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size .8s var(--ease); }
 .cx__mail:hover, .cx__mail:focus-visible { background-size: 100% 1px; background-position: 0 100%; }
 .cx__note { margin-top: 18px; font-size: 14px; line-height: 1.5; color: var(--t3); max-width: 30ch; }
@@ -570,3 +579,45 @@ html:not(.is-loaded) .hero__text, html:not(.is-booted) .hd { opacity: 0; }
 /* the links stay readable over the light that breaks through the wall */
 .rm__nav { position: relative; mix-blend-mode: difference; }
 .gnav__b:focus-visible, .gnav__n:focus-visible, .cx__mail:focus-visible { outline: 2px solid var(--t1); outline-offset: 4px; }
+
+/* ------------------------------------------------------------------ the first seconds
+   The stone is there from the first paint: a small, soft picture of the top of the column waits behind the
+   count, and the living wall takes its place when it is ready. */
+.loader { overflow: hidden; }
+.loader::before { content: ""; position: absolute; inset: -4%; z-index: -1; pointer-events: none;
+  background: radial-gradient(80% 70% at 50% 45%, rgba(6, 6, 7, .35), rgba(6, 6, 7, .9)), url(../img/wall-first.webp) 50% 20% / cover;
+  filter: blur(10px) saturate(.8); opacity: 0; animation: first-stone 1.4s cubic-bezier(.22, 1, .36, 1) .1s forwards; }
+@keyframes first-stone { to { opacity: .8; } }
+@media (prefers-reduced-motion: reduce) { .loader::before { animation: none; opacity: .6; } }
+
+/* the words keep a pool of night around them where they stand over the stone */
+.hero__text { position: relative; }
+.hero__text::before { content: ""; position: absolute; inset: -18% -22% -14% -30%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(5, 5, 6, .62), rgba(5, 5, 6, .34) 60%, rgba(5, 5, 6, 0)); }
+.fly__cap { position: relative; }
+.fly__cap::before { content: ""; position: absolute; inset: -22% -26%; z-index: -1; pointer-events: none; opacity: 0;
+  background: radial-gradient(closest-side, rgba(5, 5, 6, .7), rgba(5, 5, 6, .4) 60%, rgba(5, 5, 6, 0)); transition: opacity 1.2s var(--ease); }
+.fly.is-here .fly__cap::before { opacity: 1; }
+.fly__cap { isolation: isolate; }
+.case__head { position: relative; isolation: isolate; }
+.case__head::before { content: ""; position: absolute; inset: -12% -8%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(5, 5, 6, .55), rgba(5, 5, 6, .25) 65%, rgba(5, 5, 6, 0)); }
+
+/* small words, a step larger and lighter where they sit on moving light */
+.fly__type { font-size: 16px; color: var(--t2); }
+.fly__one { color: #d9d4cb; }
+.cx__note { font-size: 15px; color: var(--t2); }
+.cx__line { color: #d9d4cb; }
+.case__meta dt { font-size: 14px; }
+.case__meta dd { font-size: 16px; }
+.gnav__b, .gnav__n { font-size: 16px; opacity: .95; text-shadow: 0 1px 18px rgba(6, 6, 7, .95); }
+
+/* work: the heading steps back a little so the list and its film lead */
+.is-work .page-h { font-size: clamp(42px, 7.3vw, 128px); }
+
+/* the menu: a quiet pool of night behind the names, between the stone and the words */
+.rm__wall { z-index: 0; }
+.rm::after { content: ""; position: absolute; left: 50%; top: 50%; width: min(80vw, 980px); height: min(76vh, 720px); translate: -50% -50%; z-index: 1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(5, 5, 6, .62), rgba(5, 5, 6, .3) 62%, rgba(5, 5, 6, 0)); opacity: 0; transition: opacity .6s var(--ease); }
+.rm.is-open::after { opacity: 1; transition: opacity 1.2s var(--ease) .3s; }
+.rm__nav, .rm__mail, .rm__all, .rm__langs { z-index: 2; }
