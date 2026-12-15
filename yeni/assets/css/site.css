@@ -562,7 +562,7 @@ html:not(.is-loaded) .hero__text, html:not(.is-booted) .hd { opacity: 0; }
 .is-garden .hd, .is-garden .ab__txt, .is-garden .cx__in { text-shadow: 0 1px 24px rgba(6, 6, 7, .9); }
 /* the words keep a pool of night around them, so the garden never reads through them */
 .is-garden .ab__txt, .is-garden .cx__in { isolation: isolate; }
-.is-garden main { overflow-x: clip; }   /* the pool of night may reach past the screen's edge, never widen the page */
+main { overflow-x: clip; }   /* the pool of night may reach past the screen's edge, never widen the page */
 .is-garden .ab__txt { position: relative; }
 .is-garden .ab__txt::before, .is-garden .cx__in::before { content: ""; position: absolute; inset: -70px -110px; z-index: -1; pointer-events: none;
   background: radial-gradient(closest-side, rgba(5, 5, 6, .86), rgba(5, 5, 6, .6) 55%, rgba(5, 5, 6, 0)); opacity: 0; transition: opacity 1.2s var(--ease); }
