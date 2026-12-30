@@ -746,7 +746,7 @@ main { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 /* ------------------------------------------------------------------ the gate (gate.js)
    The picture is drawn on the page's canvas; these are only the words. --dt, --dh, --dw: the opening's top, height
    and width on this screen. --o: how far the door is open. */
-.gate { position: relative; z-index: 1; height: 270vh; pointer-events: auto; }
+.gate { position: relative; z-index: 1; height: 380vh; pointer-events: auto; }
 .gate__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .gate__in { position: absolute; inset: 0; }
 .gate a, .gate button { color: var(--t1); }
@@ -782,10 +782,10 @@ main { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 .gate__top { justify-self: end; } .gate__top i { font-style: normal; transition: transform .6s var(--ease); } .gate__top:hover i { transform: translateY(-4px); }
 
 @media (max-aspect-ratio: 9/10) {
-  .gate { height: 230vh; }
+  .gate { height: 320vh; }
   .gate__mid { padding: 0 1%; }
   .gate__q { font-size: clamp(31px, 9vw, 60px); }
-  .gate__mail { font-size: clamp(18px, 5vw, 30px); } .gate__note { font-size: 14px; }
+  .gate__mail { font-size: clamp(18px, 5vw, 30px); } .gate__note { font-size: 14px; max-width: min(27ch, 92%); }
   .gate__nav { position: absolute; left: var(--pad); right: var(--pad); bottom: calc(max(clamp(18px, 4.4vh, 38px), env(safe-area-inset-bottom) + 10px) + 58px); display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
   .gate__side, .gate__side--r { position: static; width: auto; transform: none; gap: 2px; }
   .gate__side a { font-size: clamp(27px, 7.4vw, 46px); min-height: 46px; display: inline-flex; align-items: center; padding: 0; }
