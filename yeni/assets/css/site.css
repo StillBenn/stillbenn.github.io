@@ -382,23 +382,23 @@ html:not(.is-loaded) .hero__text, html:not(.is-booted) .hd { opacity: 0; }
 .hero__h, .hero__side, .say, .fly__cap, .strip__k, .sv { text-shadow: 0 2px 30px rgba(6, 6, 7, .85), 0 0 2px rgba(6, 6, 7, .6); }
 
 /* one line, spoken over the stone */
-.say { min-height: 120vh; display: grid; place-content: center; text-align: center; padding: 0 var(--pad); }
+.say { min-height: 92vh; display: grid; place-content: center; text-align: center; padding: 0 var(--pad); }
 .say__p { max-width: 17ch; margin: 0 auto; font: 300 clamp(32px, 3.6vw, 64px)/1.05 var(--display); letter-spacing: -.022em; }
 .say__d { margin: 28px auto 0; max-width: 42ch; font-size: 17px; line-height: 1.6; color: var(--t2); }
 
 /* a client's site: the card flies in from its side, turned on the air, and leaves to the other */
 .fly { position: relative; height: 260vh; overflow-x: clip; }
 .fly__pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 0 4vw; padding: 0 var(--pad); perspective: 1600px; }
-.fly__card { --dx: -1; grid-column: 1; grid-row: 1; width: min(54vw, 980px); justify-self: start; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 3px;
+.fly__card { --dx: -1; grid-column: 1; grid-row: 1; width: min(54vw, 980px); justify-self: start; display: block; aspect-ratio: 16 / 10; overflow: hidden;
   box-shadow: 0 40px 120px rgba(0, 0, 0, .75), 0 0 0 1px rgba(223, 230, 242, .14);
   /* the card stays solid: it travels a short way and opens from its outer edge, then closes toward the far side */
   --o: calc(1 - var(--e, 0)); --c: var(--x, 0);
   transform: translateX(calc((var(--o) - var(--c)) * var(--dx) * 8vw)) translateY(calc(var(--o) * 3vh - var(--c) * 2vh)) rotateY(calc((var(--o) - var(--c)) * var(--dx) * -2deg)) scale(calc(.94 + .06 * var(--e, 0) - .04 * var(--x, 0)));
-  clip-path: inset(0 calc(var(--o) * 100%) 0 calc(var(--c) * 100%) round 3px);
-  opacity: min(1, calc(var(--e, 0) * 6), calc((.84 - var(--x, 0)) * 3.4)); will-change: transform, clip-path; }
+  clip-path: inset(0 calc(var(--o) * 100%) 0 calc(var(--c) * 100%));
+  opacity: min(1, calc((var(--e, 0) - .07) * 6), calc((.72 - var(--x, 0)) * 4.4)); will-change: transform, clip-path; }
 /* inside the opening window the film settles from a slight closeness, as if the camera were still arriving */
 .fly__card video { transform: scale(calc(1.14 - .14 * var(--e, 0) + .06 * var(--x, 0))); transform-origin: 50% 50%; }
-.fly--r .fly__card { --dx: 1; grid-column: 2; justify-self: end; clip-path: inset(0 calc(var(--c) * 100%) 0 calc(var(--o) * 100%) round 3px); }
+.fly--r .fly__card { --dx: 1; grid-column: 2; justify-self: end; clip-path: inset(0 calc(var(--c) * 100%) 0 calc(var(--o) * 100%)); }
 .fly__card video { width: 100%; height: 100%; object-fit: cover; display: block; background: #0b0b0d; }
 .fly__cap { grid-row: 1; grid-column: 2; width: min(32vw, 480px); justify-self: end; }
 .fly--r .fly__cap { grid-column: 1; justify-self: start; }
@@ -419,7 +419,7 @@ html:not(.is-loaded) .hero__text, html:not(.is-booted) .hd { opacity: 0; }
 .strip__k { max-width: 24ch; margin: 0 auto; padding: 0 var(--pad); text-align: center; font: 300 clamp(26px, 2.5vw, 44px)/1.12 var(--display); letter-spacing: -.016em; }
 .strip__track { display: flex; gap: 4vw; width: max-content; padding: 0 30vw; transform: translateX(calc(var(--p, 0) * (100vw - 100%))); will-change: transform; }
 .strip__card { --k: 0; --ak: max(var(--k), -1 * var(--k)); display: block; flex: none; width: clamp(260px, 30vw, 520px); transform: rotateY(calc(var(--k) * -24deg)) scale(calc(1 - .14 * var(--ak))); opacity: calc(1 - .55 * var(--ak)); }
-.strip__plate { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 3px; box-shadow: 0 30px 90px rgba(0, 0, 0, .7), 0 0 0 1px rgba(223, 230, 242, .12); }
+.strip__plate { display: block; aspect-ratio: 16 / 10; box-shadow: 0 30px 90px rgba(0, 0, 0, .7), 0 0 0 1px rgba(223, 230, 242, .12); }
 .strip__plate video { width: 100%; height: 100%; object-fit: cover; display: block; background: #0b0b0d; }
 .strip__name { display: block; margin-top: 18px; font: 300 clamp(20px, 1.7vw, 28px)/1.1 var(--display); color: var(--t1); }
 .strip__type { display: block; margin-top: 6px; font-size: 14px; color: var(--t3); }
@@ -733,6 +733,14 @@ main { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
 @media (max-width: 860px) and (orientation: portrait) {
   html:not([lang="en"]) .hero__h { font-size: clamp(34px, 10.2vw, 54px); }
 }
+
+/* on a phone the sound button stands beside the menu: at the foot of the screen it lay over whatever was being read */
+@media (max-width: 860px) {
+  .snd { top: 16px; bottom: auto; right: calc(max(var(--pad), env(safe-area-inset-right)) + 86px); background: none; box-shadow: none; transition: transform .8s var(--ease), opacity .5s; }
+  .hd.is-hidden ~ .snd { transform: translateY(-200%); }
+}
+@media (max-width: 860px) and (pointer: coarse) { .snd { top: max(14px, calc(env(safe-area-inset-top) + 4px)); background: none; } }
+@media (max-width: 860px) and (max-height: 480px) { .snd { top: 8px; } }
 /* ------------------------------------------------------------------ our own scroll bar (scroll.js) */
 @media (hover: hover) and (pointer: fine) and (scripting: enabled) {
   html { scrollbar-width: none; } html::-webkit-scrollbar { display: none; }
@@ -816,13 +824,15 @@ main { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-ins
   .wl__stage { top: 24vh; }   /* square corners: a rounded cut over a playing film cost a stumble at the first visit */
 }
 /* ------------------------------------------------------------------ between two projects the stone itself takes the scene */
+.say + .sr + .fly { margin-top: -34vh; }   /* the first project comes in as the last line leaves: no empty wall between them */
 .fly + .fly { margin-top: -94vh; }
-.strip { margin-top: -64vh; }
+.strip { margin-top: -44vh; }
 @media (max-width: 860px) {
   .fly + .fly { margin-top: -92vh; }
+  .strip { margin-top: -30vh; }   /* the strip's own line must not rise into the last project's words */
   .fly__one { display: block; -webkit-line-clamp: none; overflow: visible; }
 }
-@media (prefers-reduced-motion: reduce) { .fly + .fly, .strip { margin-top: 0; } }
+@media (prefers-reduced-motion: reduce) { .say + .sr + .fly, .fly + .fly, .strip { margin-top: 0; } }
 
 /* what warm.js draws behind the loader: there for the graphics card, not for the eye */
 .warm { position: fixed; inset: 0; overflow: hidden; z-index: 3; opacity: .02; pointer-events: none; }
