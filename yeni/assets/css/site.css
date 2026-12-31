@@ -269,10 +269,11 @@ html:not(.is-loaded) .hero__text, html:not(.is-booted) .hd { opacity: 0; }
 .wl__row.is-on .wl__meta { max-height: 3em; margin-top: 14px; opacity: 1; }
 .wl__thumb { display: none; }
 .wl__stage { position: sticky; top: 22vh; aspect-ratio: 16 / 10; overflow: hidden; background: var(--glass); box-shadow: 0 50px 90px -40px rgba(0, 0, 0, .9); transition: opacity .22s, clip-path .9s var(--ease); clip-path: inset(0); }
-.wl__stage.is-swap { opacity: 0; }
+.wl__still { position: absolute; inset: 0; opacity: 0; transition: opacity .6s cubic-bezier(.45, 0, .25, 1); }
+.wl__still.is-on { opacity: 1; }
 .wl__wrap { position: relative; }
 .wl__wrap::after { content: ""; position: absolute; z-index: -1; right: 0; top: 0; width: 48%; height: min(70vh, 640px); background: radial-gradient(closest-side, rgba(223, 230, 242, .09), transparent); pointer-events: none; }
-.wl__stage video { width: 100%; height: 100%; object-fit: cover; object-position: top; transform: scale(var(--z, 1.02)); transform-origin: var(--o, 50% 0); filter: var(--f, none); }
+.wl__stage video, .wl__stage .wl__still { width: 100%; height: 100%; object-fit: cover; object-position: top; transform: scale(var(--z, 1.02)); transform-origin: var(--o, 50% 0); filter: var(--f, none); }
 
 /* ------------------------------------------------------------------ case */
 .case { padding: 0 0 clamp(100px, 16vh, 180px); }
@@ -543,17 +544,19 @@ html:not(.is-loaded) .hero__text, html:not(.is-booted) .hd { opacity: 0; }
 
 /* about: the opening, then five chapters; each holds still while its numeral stands */
 .ab { position: relative; z-index: 1; }
-.ab__ch { position: relative; height: 230vh; }
+.ab__ch { position: relative; height: 100vh; height: 100svh; scroll-snap-align: start; scroll-snap-stop: always; }
+/* a finger's swipe always comes to rest on a chapter; the wheel is walked by scroll.js */
+@media (pointer: coarse), (prefers-reduced-motion: reduce) { .is-steps { scroll-snap-type: y mandatory; } }
 /* one stage holds still over the whole page; every chapter's words are layered in it and change in place */
 .ab__stage { position: sticky; top: 0; z-index: 1; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; display: grid; pointer-events: none; }
 .ab__pin { grid-area: 1 / 1; display: flex; align-items: flex-end; padding: 0 var(--pad) clamp(70px, 12vh, 130px); }
 .ab__pin.is-here .ab__txt { pointer-events: auto; }
 .ab__txt { max-width: 40ch; }
 /* words leave together, drifting up into a soft blur; the next ones settle out of a blur below, one after another */
-.ab__txt > * { opacity: 0; transform: translateY(-12px); transition: opacity 1s cubic-bezier(.45, 0, .2, 1), transform 1.3s cubic-bezier(.45, 0, .2, 1); }
+.ab__txt > * { opacity: 0; transform: translateY(-12px); transition: opacity .6s cubic-bezier(.4, 0, .3, 1), transform .9s cubic-bezier(.4, 0, .3, 1); }
 .ab__pin:not(.is-here) .ab__txt > * { transition-delay: 0s; }
 .ab__pin:not(.is-here):not(.was-here) .ab__txt > * { transform: translateY(18px); transition: none; }
-.is-loaded .ab__pin.is-here .ab__txt > * { transition: opacity 1.8s var(--ease), transform 2.2s var(--ease); transition-delay: calc(.2s + var(--d, 0) * 160ms); }
+.is-loaded .ab__pin.is-here .ab__txt > * { transition: opacity 1.5s var(--ease), transform 1.9s var(--ease); transition-delay: calc(.05s + var(--d, 0) * 120ms); }
 .ab__txt > :nth-child(2) { --d: 1; } .ab__txt > :nth-child(3) { --d: 2; } .ab__txt > :nth-child(4) { --d: 3; }
 .is-loaded .ab__pin.is-here .ab__txt > * { opacity: 1; transform: none; }
 .ab__no { font: 400 13px/1 var(--sans); color: var(--t3); margin-bottom: 18px; }
@@ -580,7 +583,6 @@ main { overflow-x: clip; }   /* the pool of night may reach past the screen's ed
   .rm__langs { right: auto; left: var(--pad); bottom: 70px; }
   .rm__all { bottom: 22px; }
   .cx__in { left: var(--pad); right: var(--pad); top: auto; bottom: 104px; max-width: none; }
-  .ab__ch { height: 190vh; }
   .ab__pin { padding-bottom: 110px; }
   .ab__p { margin-top: 16px; }
   .ab__pin--open { padding-top: 120px; }
